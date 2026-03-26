@@ -1,0 +1,235 @@
+================================================================================
+GRADLE-BASED CUCUMBER + JUNIT QA TEST AUTOMATION PROJECT
+================================================================================
+
+Project: api-test-automation
+Location: /sessions/lucid-sweet-edison/mnt/API_Automation/api-test-automation/
+Version: 1.0.0
+
+================================================================================
+PROJECT OVERVIEW
+================================================================================
+
+This is a Gradle-based QA automation framework using Cucumber (BDD) and JUnit,
+designed to test three Spring Boot APIs:
+
+1. Weather API (Port 8081)
+2. JSONPlaceholder API (Port 8082)
+3. RandomUser API (Port 8083)
+
+Each API has its own test runner, feature files, and step definitions, allowing
+for independent test execution with separate HTML and JSON reports.
+
+================================================================================
+DIRECTORY STRUCTURE
+================================================================================
+
+api-test-automation/
+├── .gitignore                          # Git ignore file
+├── build.gradle                        # Gradle build configuration
+├── settings.gradle                     # Gradle project settings
+├── gradlew                             # Gradle wrapper script (Linux/Mac)
+├── gradlew.bat                         # Gradle wrapper script (Windows)
+├── gradle/
+│   └── wrapper/
+│       ├── gradle-wrapper.jar          # Gradle wrapper JAR
+│       └── gradle-wrapper.properties   # Gradle wrapper properties (v7.6.1)
+│
+├── src/
+│   └── test/
+│       ├── java/
+│       │   └── com/qa/automation/
+│       │       ├── config/
+│       │       │   └── ConfigReader.java           # Configuration file loader
+│       │       ├── utils/
+│       │       │   ├── ApiHelper.java              # REST API helper methods
+│       │       │   └── TestContext.java            # Test context for data sharing
+│       │       ├── hooks/
+│       │       │   └── Hooks.java                  # Cucumber before/after hooks
+│       │       ├── runners/
+│       │       │   ├── WeatherApiTestRunner.java    # Weather API test runner
+│       │       │   ├── JsonPlaceholderApiTestRunner.java  # JSONPlaceholder test runner
+│       │       │   └── RandomUserApiTestRunner.java # RandomUser test runner
+│       │       └── stepdefinitions/
+│       │           ├── weather/
+│       │           │   └── WeatherApiSteps.java    # Weather API step definitions
+│       │           ├── jsonplaceholder/
+│       │           │   └── JsonPlaceholderApiSteps.java  # JSONPlaceholder step definitions
+│       │           └── randomuser/
+│       │               └── RandomUserApiSteps.java # RandomUser step definitions
+│       │
+│       └── resources/
+│           ├── config.properties                   # Configuration properties
+│           └── features/
+│               ├── weather/
+│               │   └── weather.feature            # Weather API feature file
+│               ├── jsonplaceholder/
+│               │   └── jsonplaceholder.feature    # JSONPlaceholder feature file
+│               └── randomuser/
+│                   └── randomuser.feature         # RandomUser feature file
+
+================================================================================
+KEY COMPONENTS
+================================================================================
+
+1. ConfigReader (config/ConfigReader.java)
+   - Loads configuration from config.properties
+   - Provides API base URLs for each service
+   - Provides centralized configuration management
+
+2. ApiHelper (utils/ApiHelper.java)
+   - Provides REST API helper methods: GET, POST, PUT, DELETE
+   - Supports query parameters
+   - Uses REST Assured for HTTP requests
+   - Logs validation failures
+
+3. TestContext (utils/TestContext.java)
+   - Stores response objects and request bodies
+   - Maintains shared test data across steps
+   - Allows data sharing between step definitions
+
+4. Hooks (hooks/Hooks.java)
+   - Executes before and after each scenario
+   - Logs scenario start and completion status
+
+5. Test Runners
+   - Each API has its own runner class
+   - Configured with separate feature paths
+   - Independent report generation
+   - Tag-based test execution (@weather, @jsonplaceholder, @randomuser)
+
+6. Step Definitions
+   - Three separate step definition classes, one per API
+   - Implements Given/When/Then steps
+   - Uses ApiHelper for HTTP operations
+   - Validates responses using JUnit assertions
+
+7. Feature Files
+   - BDD-style test scenarios in Gherkin format
+   - One feature file per API
+   - Placeholder scenario for health check endpoint
+
+================================================================================
+DEPENDENCIES
+================================================================================
+
+Testing Framework:
+- Cucumber Java 7.15.0
+- Cucumber JUnit 7.15.0
+- Cucumber Spring 7.15.0
+- JUnit 4.13.2
+
+API Testing:
+- REST Assured 5.4.0
+- JSON Path 5.4.0
+- JSON Schema Validator 5.4.0
+
+Serialization:
+- Jackson Databind 2.15.3
+
+Logging:
+- SLF4J Simple 2.0.9
+
+Assertions:
+- Hamcrest 2.2
+
+================================================================================
+BUILD GRADLE CONFIGURATION
+================================================================================
+
+- Java source compatibility: 11
+- Maven Central repository
+- All dependencies scoped to testImplementation
+- Custom cucumberTest task for running tests
+- System properties for tag filtering
+- Test logging configured to show passed, skipped, and failed events
+
+================================================================================
+CONFIGURATION PROPERTIES
+================================================================================
+
+File: src/test/resources/config.properties
+
+- weather.api.base.url=http://localhost:8081
+- jsonplaceholder.api.base.url=http://localhost:8082
+- randomuser.api.base.url=http://localhost:8083
+- connection.timeout=10000
+- socket.timeout=10000
+
+================================================================================
+GRADLE WRAPPER
+================================================================================
+
+- Gradle Version: 7.6.1
+- Wrapper JAR: gradle/wrapper/gradle-wrapper.jar
+- Properties: gradle/wrapper/gradle-wrapper.properties
+- Scripts: gradlew (Linux/Mac), gradlew.bat (Windows)
+
+The wrapper allows building the project without pre-installed Gradle.
+
+================================================================================
+EXECUTING TESTS
+================================================================================
+
+Run all Cucumber tests:
+  ./gradlew cucumberTest
+
+Run Weather API tests only:
+  ./gradlew test --tests WeatherApiTestRunner
+
+Run JSONPlaceholder API tests only:
+  ./gradlew test --tests JsonPlaceholderApiTestRunner
+
+Run RandomUser API tests only:
+  ./gradlew test --tests RandomUserApiTestRunner
+
+Filter tests by tags:
+  ./gradlew cucumberTest -Dcucumber.filter.tags="@weather"
+
+Clean build:
+  ./gradlew clean
+
+Build without running tests:
+  ./gradlew build -x test
+
+================================================================================
+TEST REPORTS
+================================================================================
+
+Reports are generated in: build/reports/cucumber/
+
+- weather-report.html         # Weather API HTML report
+- weather-report.json         # Weather API JSON report
+- jsonplaceholder-report.html # JSONPlaceholder HTML report
+- jsonplaceholder-report.json # JSONPlaceholder JSON report
+- randomuser-report.html      # RandomUser HTML report
+- randomuser-report.json      # RandomUser JSON report
+
+Open HTML reports in a browser to view detailed test results.
+
+================================================================================
+GIT IGNORE
+================================================================================
+
+The .gitignore file excludes:
+- build/ (compiled classes, reports)
+- .gradle/ (Gradle cache)
+- *.class (compiled Java files)
+- *.jar (JAR files)
+- *.log (log files)
+- .idea/ (IDE configuration)
+- *.iml (IDE project files)
+- out/ (IDE output directory)
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Start the three Spring Boot APIs on ports 8081, 8082, 8083
+2. Add more feature files with specific API test scenarios
+3. Implement additional step definitions for each API
+4. Create test data fixtures as needed
+5. Run tests using Gradle tasks
+6. Review generated HTML reports
+
+================================================================================
